@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتائج الامتحان</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            padding: 40px;
+        }
+        
+        h1 {
+            text-align: center;
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2.5em;
+        }
+        
+        .score-card {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            margin-bottom: 40px;
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.3);
+        }
+        
+        .score-main {
+            font-size: 3em;
+            font-weight: bold;
+            margin: 15px 0;
+        }
+        
+        .score-details {
+            display: flex;
+            justify-content: center;
+            gap: 30px;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+        
+        .score-item {
+            background: rgba(255,255,255,0.2);
+            padding: 15px 25px;
+            border-radius: 10px;
+            backdrop-filter: blur(10px);
+        }
+        
+        .score-item strong {
+            font-size: 1.5em;
+            display: block;
+        }
+        
+        .result-card {
+            border-radius: 12px;
+            padding: 25px;
+            margin-bottom: 25px;
+            border-right: 5px solid;
+            transition: transform 0.2s;
+        }
+        
+        .result-card:hover {
+            transform: translateX(-5px);
+        }
+        
+        .result-card.correct {
+            background: #e8f5e9;
+            border-color: #4caf50;
+        }
+        
+        .result-card.incorrect {
+            background: #ffebee;
+            border-color: #f44336;
+        }
+        
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+        
+        .result-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5em;
+            flex-shrink: 0;
+        }
+        
+        .result-card.correct .result-icon {
+            background: #4caf50;
+            color: white;
+        }
+        
+        .result-card.incorrect .result-icon {
+            background: #f44336;
+            color: white;
+        }
+        
+        .question-number {
+            background: #667eea;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+        
+        .question-text {
+            flex: 1;
+            font-size: 1.1em;
+            color: #333;
+            font-weight: 600;
+        }
+        
+        .answer-section {
+            margin-right: 65px;
+            padding: 15px;
+            background: white;
+            border-radius: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .answer-label {
+            font-size: 0.9em;
+            color: #666;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .answer-text {
+            font-size: 1em;
+            padding: 10px;
+            border-radius: 5px;
+        }
+        
+        .user-answer {
+            background: #f5f5f5;
+            border-right: 3px solid #2196f3;
+            color: #333;
+        }
+        
+        .correct-answer {
+            background: #e8f5e9;
+            border-right: 3px solid #4caf50;
+            color: #2e7d32;
+            font-weight: 600;
+        }
+        
+        .explanation {
+            margin-right: 65px;
+            padding: 15px;
+            background: #fff9e6;
+            border-radius: 8px;
+            border-right: 3px solid #ffc107;
+        }
+        
+        .explanation-label {
+            font-size: 0.9em;
+            color: #f57c00;
+            margin-bottom: 8px;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        
+        .explanation-text {
+            color: #555;
+            line-height: 1.6;
+        }
+        
+        .action-buttons {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 15px 40px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1em;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-block;
+            font-weight: bold;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-secondary {
+            background: white;
+            color: #667eea;
+            border: 2px solid #667eea;
+        }
+        
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 20px;
+            }
+            
+            h1 {
+                font-size: 1.8em;
+            }
+            
+            .score-main {
+                font-size: 2em;
+            }
+            
+            .answer-section,
+            .explanation {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📊 نتائج الامتحان</h1>
+        
+        {% if score %}
+        <div class="score-card">
+            <div>درجتك النهائية</div>
+            <div class="score-main">{{ score.percentage }}%</div>
+            <div class="score-details">
+                <div class="score-item">
+                    <strong>{{ score.correct }}</strong>
+                    <div>إجابات صحيحة</div>
+                </div>
+                <div class="score-item">
+                    <strong>{{ score.total|add:"-"|add:score.correct }}</strong>
+                    <div>إجابات خاطئة</div>
+                </div>
+                <div class="score-item">
+                    <strong>{{ score.total }}</strong>
+                    <div>إجمالي الأسئلة</div>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+        
+        {% for result in results %}
+            <div class="result-card {% if result.is_correct %}correct{% else %}incorrect{% endif %}">
+                <div class="result-header">
+                    <div class="result-icon">
+                        {% if result.is_correct %}✓{% else %}✗{% endif %}
+                    </div>
+                    <div class="question-number">{{ result.id }}</div>
+                    <div class="question-text">{{ result.question }}</div>
+                </div>
+                
+                <div class="answer-section">
+                    <div class="answer-label">🔵 إجابتك:</div>
+                    <div class="answer-text user-answer">
+                        {{ result.user_answer }}
+                        {% if result.options %}
+                            {% for opt in result.options %}
+                                {% if opt.key == result.user_answer %}
+                                    - {{ opt.value }}
+                                {% endif %}
+                            {% endfor %}
+                        {% endif %}
+                    </div>
+                </div>
+                
+                {% if not result.is_correct %}
+                <div class="answer-section">
+                    <div class="answer-label">✅ الإجابة الصحيحة:</div>
+                    <div class="answer-text correct-answer">
+                        {{ result.correct_answer }}
+                        {% if result.correct_answer_text %}
+                            - {{ result.correct_answer_text }}
+                        {% endif %}
+                    </div>
+                </div>
+                {% endif %}
+                
+                {% if result.explanation %}
+                <div class="explanation">
+                    <div class="explanation-label">💡 الشرح:</div>
+                    <div class="explanation-text">{{ result.explanation }}</div>
+                </div>
+                {% endif %}
+            </div>
+        {% endfor %}
+        
+        <div class="action-buttons">
+            <a href="{% url 'exam_start' %}" class="btn btn-primary">📝 امتحان جديد</a>
+            <button onclick="window.print()" class="btn btn-secondary">🖨️ طباعة النتائج</button>
+        </div>
+    </div>
+    
+    <style media="print">
+        body {
+            background: white;
+        }
+        .action-buttons {
+            display: none;
+        }
+    </style>
+</body>
+</html>

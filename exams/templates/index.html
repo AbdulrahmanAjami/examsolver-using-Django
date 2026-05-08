@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نظام تصحيح الامتحانات الذكي</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+        
+        .container {
+            max-width: 600px;
+            width: 100%;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            padding: 50px 40px;
+            animation: slideUp 0.6s ease-out;
+        }
+        
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        
+        .logo {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5em;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        h1 {
+            color: #333;
+            font-size: 2em;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+        
+        .subtitle {
+            color: #666;
+            font-size: 1.1em;
+            line-height: 1.6;
+        }
+        
+        .features {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 25px;
+            margin-bottom: 35px;
+        }
+        
+        .feature-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .feature-item:last-child {
+            margin-bottom: 0;
+        }
+        
+        .feature-icon {
+            width: 40px;
+            height: 40px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2em;
+            flex-shrink: 0;
+        }
+        
+        .feature-text {
+            flex: 1;
+            font-size: 0.95em;
+            line-height: 1.5;
+        }
+        
+        .upload-section {
+            margin-bottom: 30px;
+        }
+        
+        .upload-label {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 15px;
+            font-size: 1.1em;
+        }
+        
+        .file-input-wrapper {
+            position: relative;
+            overflow: hidden;
+            display: block;
+        }
+        
+        .file-input-wrapper input[type=file] {
+            position: absolute;
+            left: -9999px;
+        }
+        
+        .file-input-label {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+            padding: 30px;
+            background: #f8f9fa;
+            border: 3px dashed #d0d0d0;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-align: center;
+        }
+        
+        .file-input-label:hover {
+            border-color: #667eea;
+            background: #f0f4ff;
+        }
+        
+        .file-input-label.has-file {
+            border-color: #667eea;
+            background: #f0f4ff;
+            border-style: solid;
+        }
+        
+        .upload-icon {
+            font-size: 2.5em;
+            color: #667eea;
+        }
+        
+        .upload-text {
+            flex: 1;
+        }
+        
+        .upload-title {
+            display: block;
+            color: #333;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .upload-hint {
+            display: block;
+            color: #999;
+            font-size: 0.9em;
+        }
+        
+        .file-name {
+            margin-top: 15px;
+            padding: 15px;
+            background: #e8f5e9;
+            border-radius: 10px;
+            color: #2e7d32;
+            display: none;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .file-name.show {
+            display: flex;
+        }
+        
+        .file-name-icon {
+            font-size: 1.5em;
+        }
+        
+        .file-name-text {
+            flex: 1;
+            font-weight: 600;
+        }
+        
+        .submit-btn {
+            width: 100%;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 18px;
+            font-size: 1.2em;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+        }
+        
+        .submit-btn:hover:not(:disabled) {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        .submit-btn:active:not(:disabled) {
+            transform: translateY(0);
+        }
+        
+        .submit-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+        }
+        
+        .info-box {
+            background: #fff9e6;
+            border-right: 4px solid #ffc107;
+            border-radius: 10px;
+            padding: 20px;
+            margin-top: 25px;
+        }
+        
+        .info-title {
+            color: #f57c00;
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .info-text {
+            color: #666;
+            font-size: 0.9em;
+            line-height: 1.6;
+        }
+        
+        .footer {
+            text-align: center;
+            margin-top: 30px;
+            color: #999;
+            font-size: 0.85em;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 30px 25px;
+            }
+            
+            h1 {
+                font-size: 1.6em;
+            }
+            
+            .subtitle {
+                font-size: 1em;
+            }
+            
+            .features {
+                padding: 20px;
+            }
+            
+            .feature-item {
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <div class="logo">📝</div>
+            <h1>نظام تصحيح الامتحانات الذكي</h1>
+            <p class="subtitle">ارفع ملف الامتحان واحصل على تصحيح فوري باستخدام الذكاء الاصطناعي</p>
+        </div>
+        
+        <div class="features">
+            <div class="feature-item">
+                <div class="feature-icon">🤖</div>
+                <div class="feature-text">
+                    <strong>تصحيح ذكي:</strong> استخدام الذكاء الاصطناعي لتصحيح دقيق وسريع
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">📊</div>
+                <div class="feature-text">
+                    <strong>نتائج فورية:</strong> احصل على نتيجتك مع شرح مفصل لكل إجابة
+                </div>
+            </div>
+            <div class="feature-item">
+                <div class="feature-icon">✨</div>
+                <div class="feature-text">
+                    <strong>سهل الاستخدام:</strong> واجهة بسيطة وسلسة للجميع
+                </div>
+            </div>
+        </div>
+        
+        <form method="POST" enctype="multipart/form-data" id="uploadForm">
+            {% csrf_token %}
+            
+            <div class="upload-section">
+                <label class="upload-label">اختر ملف الامتحان (PDF)</label>
+                <div class="file-input-wrapper">
+                    <input type="file" name="pdf" id="pdfFile" accept=".pdf" required>
+                    <label for="pdfFile" class="file-input-label" id="fileLabel">
+                        <span class="upload-icon">📄</span>
+                        <div class="upload-text">
+                            <span class="upload-title">اضغط لاختيار ملف PDF</span>
+                            <span class="upload-hint">أو اسحب الملف وأفلته هنا</span>
+                        </div>
+                    </label>
+                </div>
+                <div class="file-name" id="fileName">
+                    <span class="file-name-icon">✓</span>
+                    <span class="file-name-text" id="fileNameText"></span>
+                </div>
+            </div>
+            
+            <button type="submit" class="submit-btn" id="submitBtn" disabled>
+                <span>🚀</span>
+                <span>ابدأ الامتحان</span>
+            </button>
+        </form>
+        
+        <div class="info-box">
+            <div class="info-title">
+                <span>💡</span>
+                <span>ملاحظة مهمة</span>
+            </div>
+            <p class="info-text">
+                تأكد من أن ملف PDF يحتوي على أسئلة واضحة ومقروءة. النظام يدعم الأسئلة النصية واختيارات متعددة (MCQ).
+            </p>
+        </div>
+        
+        <div class="footer">
+            مدعوم بـ Google Gemini AI 🤖
+        </div>
+    </div>
+
+    <script>
+        const fileInput = document.getElementById('pdfFile');
+        const fileLabel = document.getElementById('fileLabel');
+        const fileName = document.getElementById('fileName');
+        const fileNameText = document.getElementById('fileNameText');
+        const submitBtn = document.getElementById('submitBtn');
+        const uploadForm = document.getElementById('uploadForm');
+
+        // Handle file selection
+        fileInput.addEventListener('change', function(e) {
+            if (this.files && this.files[0]) {
+                const file = this.files[0];
+                fileLabel.classList.add('has-file');
+                fileName.classList.add('show');
+                fileNameText.textContent = file.name;
+                submitBtn.disabled = false;
+            } else {
+                resetFileInput();
+            }
+        });
+
+        // Handle drag and drop
+        fileLabel.addEventListener('dragover', function(e) {
+            e.preventDefault();
+            this.style.borderColor = '#667eea';
+            this.style.background = '#f0f4ff';
+        });
+
+        fileLabel.addEventListener('dragleave', function(e) {
+            e.preventDefault();
+            if (!fileInput.files[0]) {
+                this.style.borderColor = '#d0d0d0';
+                this.style.background = '#f8f9fa';
+            }
+        });
+
+        fileLabel.addEventListener('drop', function(e) {
+            e.preventDefault();
+            const files = e.dataTransfer.files;
+            if (files.length > 0 && files[0].type === 'application/pdf') {
+                fileInput.files = files;
+                const event = new Event('change');
+                fileInput.dispatchEvent(event);
+            }
+            this.style.borderColor = '#667eea';
+        });
+
+        // Handle form submission
+        uploadForm.addEventListener('submit', function(e) {
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '<span>⏳</span><span>جاري المعالجة...</span>';
+        });
+
+        function resetFileInput() {
+            fileLabel.classList.remove('has-file');
+            fileName.classList.remove('show');
+            fileNameText.textContent = '';
+            submitBtn.disabled = true;
+        }
+    </script>
+</body>
+</html>
